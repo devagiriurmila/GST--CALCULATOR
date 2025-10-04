@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GST Calculator using jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #84fab0, #8fd3f4);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      width: 360px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input, select {
+      width: 85%;
+      padding: 8px;
+      margin-top: 8px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 90%;
+      transition: 0.3s;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    button:hover {
+      background-color: #0d47a1;
+    }
+
+    #result {
+      margin-top: 20px;
+      color: #2e7d32;
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .output-box {
+      background-color: rgba(76, 175, 80, 0.1);
+      border: 1px solid #4caf50;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>💰 GST Calculator</h2>
+
+    <label>Enter Amount (₹):</label>
+    <input type="number" id="amount" placeholder="Enter amount" min="0">
+
+    <label>Select GST Rate (%):</label>
+    <select id="gstRate">
+      <option value="">-- Select GST Rate --</option>
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="28">28%</option>
+    </select>
+
+    <button id="calculate">Calculate GST</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      let gstPercentage = 0;
+
+      // Detect dropdown change
+      $("#gstRate").change(function () {
+        gstPercentage = parseFloat($(this).val());
+      });
+
+      // Calculate GST when button is clicked
+      $("#calculate").click(function () {
+        let amount = parseFloat($("#amount").val());
+
+        if (isNaN(amount) || amount <= 0 || gstPercentage === 0) {
+          alert("⚠️ Please enter a valid amount and select a GST rate.");
+          $("#result").html("");
+          return;
+        }
+
+        let gstAmount = (amount * gstPercentage) / 100;
+        let totalAmount = amount + gstAmount;
+
+        $("#result").html(`
+          <div class="output-box">
+            🧾 <b>Actual Amount:</b> ₹${amount.toFixed(2)}<br>
+            💸 <b>GST (${gstPercentage}%):</b> ₹${gstAmount.toFixed(2)}<br>
+            💰 <b>Total Amount:</b> ₹${totalAmount.toFixed(2)}
+          </div>
+        `);
+      });
+    });
+  </script>
+</body>
+</html>
